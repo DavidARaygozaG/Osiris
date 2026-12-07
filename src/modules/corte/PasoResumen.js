@@ -62,7 +62,7 @@ export default function PasoResumen({ catalogo }) {
 
       <motion.div variants={fila}>
         <Bloque titulo="Lo que se gastó">
-          <Linea texto="Tortilla que se tiró (merma)" valor={t.totalMerma} onCorregir={ir(4)} />
+          <Linea texto="Tortilla que quedó" valor={t.totalMerma} onCorregir={ir(4)} />
           <Linea texto="Pagos a proveedores" valor={t.totalProveedores} onCorregir={ir(2)} />
           <Linea texto="Otros gastos" valor={otrosGastos} onCorregir={ir(5)} />
           <Linea texto="Total gastado" valor={t.totalGastos} fuerte />

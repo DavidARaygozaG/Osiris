@@ -14,7 +14,7 @@ import { useApi } from './useApi';
 // Para agregar un ajuste nuevo: súmalo aquí y listo (clave, nombre, ayuda, valor por defecto).
 const AJUSTES = [
   { key: 'precio_bulto_harina', label: 'Precio de venta por bulto de harina', hint: 'Con esto se calcula cuánta tortilla se vendió', def: 880 },
-  { key: 'precio_kg_merma', label: 'Costo por kilo de merma', hint: 'Lo que cuesta cada kilo de masa que se pierde', def: 23 },
+  { key: 'precio_kg_merma', label: 'Costo por kilo de tortilla que queda', hint: 'Lo que cuesta cada kilo de tortilla que queda sin vender', def: 23 },
   { key: 'meta_mensual', label: 'Meta de ventas del mes', hint: 'Aparece en la barra de avance de Días', def: 0 },
 ];
 

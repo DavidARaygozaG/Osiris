@@ -45,7 +45,7 @@ export default function CorteDetalle({ c }) {
         <Fila label="Venta de tortilla" value={money(c.ventaTortilla)} />
         <Fila label="Venta de productos" value={money(c.ventaProductos)} />
         <Fila label="Total vendido" value={money(c.totalVentas)} strong />
-        <Fila label="Merma" value={money(merma)} />
+        <Fila label="Tortilla que quedó" value={money(merma)} />
         <Fila label="Cobro de proveedores" value={money(cobros)} />
         <Fila label="Gastos extra" value={money(extras)} />
         <Fila label="Total de gastos" value={money(c.totalGastos)} strong />
