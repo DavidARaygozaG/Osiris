@@ -120,12 +120,12 @@ export default function ShareCorte({ corte, fecha }) {
         </p>
       )}
       <div className="grid grid-cols-2 gap-3">
-        <button type="button" onClick={compartir} disabled={trabajando} className="btn btn-big btn-liquid gap-2">
-          {trabajando ? <span className="loading loading-spinner" /> : <PiShareNetworkBold className="size-6" aria-hidden />}
+        <button type="button" onClick={compartir} disabled={trabajando} className="btn btn-big btn-liquid flex-nowrap gap-2 whitespace-nowrap">
+          {trabajando ? <span className="loading loading-spinner" /> : <PiShareNetworkBold className="size-5" aria-hidden />}
           Compartir
         </button>
-        <button type="button" onClick={descargar} disabled={trabajando} className="btn btn-big btn-glass gap-2">
-          <PiDownloadSimpleBold className="size-6" aria-hidden /> Guardar imagen
+        <button type="button" onClick={descargar} disabled={trabajando} className="btn btn-big btn-glass flex-nowrap gap-2 whitespace-nowrap">
+          <PiDownloadSimpleBold className="size-5" aria-hidden /> Guardar
         </button>
       </div>
     </div>

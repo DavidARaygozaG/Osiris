@@ -58,3 +58,11 @@ export function cuadre(diferencia) {
   if (d < 0) return { tone: 'bad', label: 'Faltó dinero', detalle: `Faltan ${money(Math.abs(d))}` };
   return { tone: 'warn', label: 'Sobró dinero', detalle: `Sobran ${money(d)}` };
 }
+
+/**
+ * Importe de un producto vendido en un corte.
+ * Los cortes viejos se guardaron con subtotal 0, así que si no hay subtotal real
+ * se calcula con cantidad × precio. (Ojo: `??` no sirve aquí porque 0 no es null).
+ */
+export const subtotalDe = p =>
+  Number(p?.subtotal) > 0 ? Number(p.subtotal) : (Number(p?.cantidad) || 0) * (Number(p?.producto?.precio) || 0);

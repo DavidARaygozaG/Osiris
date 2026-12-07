@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
-import { cuadre } from '@/lib/format';
+import { cuadre, subtotalDe } from '@/lib/format';
 import { diaMX } from '@/lib/fecha';
 
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -56,7 +56,7 @@ export function useHistorialStats(cortes, year, month) {
         const n = p.producto?.nombre ?? 'Producto';
         prod[n] ??= { nombre: n, cantidad: 0, subtotal: 0 };
         prod[n].cantidad += p.cantidad || 0;
-        prod[n].subtotal += p.subtotal ?? (p.cantidad || 0) * (p.producto?.precio ?? 0);
+        prod[n].subtotal += subtotalDe(p);
       })
     );
     const mejor = Object.values(prod).sort((a, b) => b.subtotal - a.subtotal)[0];

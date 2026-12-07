@@ -96,8 +96,8 @@ export default function HomeActions() {
         action={
           <div className="flex gap-2">
             <ThemeToggle />
-            <Link href="/admin" aria-label="Administración" className="btn btn-circle btn-glass size-12 min-h-12">
-              <PiGearSixDuotone className="size-6" />
+            <Link href="/admin" aria-label="Administración" className="btn btn-circle btn-glass size-11 min-h-11">
+              <PiGearSixDuotone className="size-5.5" />
             </Link>
           </div>
         }>
@@ -160,21 +160,21 @@ export default function HomeActions() {
           {/* ── Acción principal (verde). Si ya hay cuenta, lleva a verla. ── */}
           <motion.div variants={item}>
             {status === 'cargando' ? (
-              <div className="skeleton h-32 w-full rounded-2xl" aria-busy="true" role="status" aria-label="Revisando tu día" />
+              <div className="skeleton h-20 w-full rounded-2xl" aria-busy="true" role="status" aria-label="Revisando tu día" />
             ) : status === 'error' ? (
-              <button type="button" onClick={reintentar} className="btn btn-big btn-cafe h-32 w-full flex-col gap-1 text-xl">
-                <PiArrowClockwiseBold className="size-9" aria-hidden />
+              <button type="button" onClick={reintentar} className="btn btn-big btn-cafe h-20 w-full flex-col gap-1 text-lg">
+                <PiArrowClockwiseBold className="size-6" aria-hidden />
                 Intentar otra vez
               </button>
             ) : corteHoy ? (
               <Link
                 href="/historial"
-                className="btn btn-big btn-liquid h-24 w-full justify-between gap-3 px-6 text-xl">
-                <span className="flex min-w-0 items-center gap-4">
-                  <PiReceiptDuotone className="size-11 shrink-0 drop-shadow-[0_3px_4px_rgb(0_0_0/0.25)]" aria-hidden />
+                className="btn btn-big btn-liquid h-18 w-full justify-between gap-3 px-5 text-lg">
+                <span className="flex min-w-0 items-center gap-3">
+                  <PiReceiptDuotone className="size-8 shrink-0" aria-hidden />
                   <span className="min-w-0 text-left leading-tight">
                     Ver la cuenta de hoy
-                    <span className="block text-sm font-semibold opacity-80">Ya está guardada</span>
+                    <span className="block text-sm font-medium opacity-80">Ya está guardada</span>
                   </span>
                 </span>
                 <PiCaretRightBold className="size-5 shrink-0 opacity-80" aria-hidden />
@@ -183,13 +183,13 @@ export default function HomeActions() {
               <button
                 type="button"
                 onClick={() => irACorte('corte')}
-                className="btn btn-big btn-liquid h-32 w-full justify-start gap-4 px-5 text-left text-2xl">
-                <PiCalculatorDuotone className="float size-12 shrink-0 drop-shadow-[0_3px_4px_rgb(0_0_0/0.25)]" aria-hidden />
+                className="btn btn-big btn-liquid h-20 w-full justify-start gap-3 px-5 text-left text-lg">
+                <PiCalculatorDuotone className="float size-9 shrink-0" aria-hidden />
                 <span className="flex-1 leading-tight">
                   Hacer cuenta del día
-                  <span className="block text-base font-semibold opacity-80">Cierra y guarda el día</span>
+                  <span className="block text-sm font-medium opacity-80">Cierra y guarda el día</span>
                 </span>
-                <PiCaretRightBold className="size-6 opacity-80" aria-hidden />
+                <PiCaretRightBold className="size-5 opacity-70" aria-hidden />
               </button>
             )}
           </motion.div>
@@ -199,21 +199,21 @@ export default function HomeActions() {
             <button
               type="button"
               onClick={() => irACorte('calcular')}
-              className="btn btn-big btn-glass h-24 justify-start gap-3 px-3 text-left text-base leading-tight">
-              <PiPencilSimpleLineDuotone className="size-9 shrink-0 text-cafe drop-shadow-[0_3px_4px_rgb(var(--shadow-rgb)/0.3)]" aria-hidden />
-              <span>
-                Practicar cuenta
-                <span className="block text-sm font-medium text-ink-soft">No se guarda</span>
+              className="btn btn-big btn-glass h-16 flex-nowrap justify-start gap-2.5 px-3 text-left text-sm leading-tight">
+              <PiPencilSimpleLineDuotone className="size-7 shrink-0 text-cafe" aria-hidden />
+              <span className="min-w-0">
+                Practicar
+                <span className="block text-xs font-medium text-ink-soft">No se guarda</span>
               </span>
             </button>
             <button
               type="button"
               onClick={() => setHarinaOpen(true)}
-              className="btn btn-big btn-glass h-24 justify-start gap-3 px-3 text-left text-base leading-tight">
-              <ProductoIcon nombre="harina" size="md" />
-              <span>
+              className="btn btn-big btn-glass h-16 flex-nowrap justify-start gap-2.5 px-3 text-left text-sm leading-tight">
+              <ProductoIcon nombre="harina" size="sm" />
+              <span className="min-w-0">
                 Llegó harina
-                <span className="block text-sm font-medium text-ink-soft">Anotar bultos</span>
+                <span className="block text-xs font-medium text-ink-soft">Anotar bultos</span>
               </span>
             </button>
           </motion.div>

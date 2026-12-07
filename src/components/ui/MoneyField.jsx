@@ -48,8 +48,8 @@ export function NumPad({ initial = 0, decimals = false, onConfirm, confirmLabel 
               type="button"
               onClick={() => press(k)}
               aria-label={k === 'back' ? 'Borrar' : k === '.' ? 'Punto decimal' : k}
-              className="btn btn-glass num h-16 min-h-16 text-3xl font-bold text-ink">
-              {k === 'back' ? <PiBackspaceDuotone className="size-8" /> : k}
+              className="btn btn-glass num h-14 min-h-14 text-2xl font-bold text-ink">
+              {k === 'back' ? <PiBackspaceDuotone className="size-6" /> : k}
             </button>
           )
         )}

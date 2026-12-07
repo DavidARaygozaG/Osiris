@@ -1,7 +1,7 @@
 'use client';
 
 import { PiCoinsDuotone, PiGrainsDuotone, PiShoppingCartDuotone, PiTruckDuotone, PiReceiptDuotone, PiChatTextDuotone } from 'react-icons/pi';
-import { money, cuadre } from '@/lib/format';
+import { money, cuadre, subtotalDe } from '@/lib/format';
 import ProductoIcon from '@/components/ui/ProductoIcon';
 import StatusBadge from '@/components/ui/StatusBadge';
 
@@ -72,7 +72,7 @@ export default function CorteDetalle({ c }) {
                   {p.cantidad} × {money(p.producto.precio)}
                 </dd>
               </div>
-              <dd className="num text-right font-extrabold">{money(p.cantidad * p.producto.precio)}</dd>
+              <dd className="num text-right font-extrabold">{money(subtotalDe(p))}</dd>
             </div>
           ))}
         </Seccion>

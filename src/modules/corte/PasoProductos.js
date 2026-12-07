@@ -30,24 +30,27 @@ export default function PasoProductos({ catalogo }) {
     );
 
   return (
-    <motion.ul variants={lista} initial="hidden" animate="show" className="space-y-3">
+    <motion.ul variants={lista} initial="hidden" animate="show" className="space-y-2.5">
       {productos.map(p => {
         const cantidad = cantidades[p.id] ?? 0;
         return (
-          <motion.li key={p.id} layout="position" variants={fila} className="glass-row flex flex-col gap-3 p-4">
-            <div className="flex items-center gap-3">
-              <ProductoIcon nombre={p.nombre} size="md" />
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-lg font-bold">{p.nombre}</p>
-                <p className="num text-sm text-ink-soft">{money(p.precio)} c/u</p>
-              </div>
-            </div>
-            <div className="flex items-center justify-between gap-3">
-              <p className="num text-2xl font-extrabold">
-                {cantidad > 0 ? <AnimatedNumber value={p.precio * cantidad} from={0} duration={0.5} /> : <span className="text-ink-soft">$0</span>}
+          <motion.li key={p.id} layout="position" variants={fila} className="glass-row flex items-center gap-3 py-3 pr-2 pl-3.5">
+            <ProductoIcon nombre={p.nombre} size="md" />
+            <div className="min-w-0 flex-1">
+              <p className="truncate font-bold leading-tight">{p.nombre}</p>
+              <p className="num text-sm text-ink-soft">
+                {money(p.precio)} c/u
+                {cantidad > 0 && (
+                  <>
+                    {' · '}
+                    <span className="font-bold text-nopal">
+                      <AnimatedNumber value={p.precio * cantidad} from={0} duration={0.5} />
+                    </span>
+                  </>
+                )}
               </p>
-              <QtyStepper value={cantidad} onChange={v => setCantidad(p.id, v)} label={p.nombre} />
             </div>
+            <QtyStepper value={cantidad} onChange={v => setCantidad(p.id, v)} label={p.nombre} />
           </motion.li>
         );
       })}

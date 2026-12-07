@@ -23,7 +23,7 @@
   --color-base-200: #f6eedb;
   --color-base-300: #eadcbc;
   --color-base-content: #3a2616;
-  --color-primary: #2a8452;
+  --color-primary: #2b7a55;
   --color-primary-content: #ffffff;
   --color-secondary: #7a4e2d;
   --color-secondary-content: #fff7ea;
@@ -57,7 +57,7 @@
   --color-base-200: #2a2e2c;
   --color-base-300: #3b403d;
   --color-base-content: #f4ecdc;
-  --color-primary: #4cc287;
+  --color-primary: #45a877;
   --color-primary-content: #0f2a1b;
   --color-secondary: #c99a6e;
   --color-secondary-content: #2a1c10;
@@ -91,17 +91,17 @@
   --c-ink-soft: #6b5440;
   --c-cafe: #7a4e2d;
   --c-cafe-deep: #4a2f1b;
-  --c-nopal: #2a8452;
-  --c-nopal-deep: #1b6340;
-  --c-nopal-light: #7bd29c;
-  --c-nopal-text: #16703c;
-  --c-maiz: #f2b518;
+  --c-nopal: #2b7a55;
+  --c-nopal-deep: #1e5a3f;
+  --c-nopal-light: #86c9a4;
+  --c-nopal-text: #1d6a45;
+  --c-maiz: #e9ad1f;
   --c-maiz-deep: #7d5200;
   --c-chile: #c8321a;
   --on-nopal: #ffffff;
   --on-cafe: #fff3e0;
-  --nopal-rgb: 42 132 82;
-  --maiz-rgb: 242 181 24;
+  --nopal-rgb: 43 122 85;
+  --maiz-rgb: 233 173 31;
   --chile-rgb: 200 50 26;
   --cafe-rgb: 122 78 45;
 
@@ -111,15 +111,15 @@
   --ga-strong1: 0.84;
   --ga-strong2: 0.62;
   --edge: rgb(255 255 255 / 0.95);
-  --rim: rgb(42 132 82 / 0.5);
+  --rim: rgb(43 122 85 / 0.32);
   --shadow-rgb: 96 60 20;
   --field: rgb(255 255 255 / 0.72);
   --scrim: rgb(40 26 12 / 0.42);
 
-  --aur-1: rgb(42 132 82 / 0.5); /* verde */
-  --aur-2: rgb(242 181 24 / 0.55); /* maíz */
-  --aur-3: rgb(122 78 45 / 0.38); /* café */
-  --aur-4: rgb(123 210 156 / 0.4); /* menta */
+  --aur-1: rgb(43 122 85 / 0.34); /* verde */
+  --aur-2: rgb(233 173 31 / 0.36); /* maíz */
+  --aur-3: rgb(122 78 45 / 0.24); /* café */
+  --aur-4: rgb(134 201 164 / 0.3); /* menta */
 }
 [data-theme='maiz-oscuro'] {
   --c-ground: #272b29;
@@ -127,16 +127,16 @@
   --c-ink-soft: #c4b8a2;
   --c-cafe: #c99a6e;
   --c-cafe-deep: #8a5a36;
-  --c-nopal: #4cc287;
-  --c-nopal-deep: #2e9462;
-  --c-nopal-light: #8be3b0;
-  --c-nopal-text: #7fe0aa;
+  --c-nopal: #45a877;
+  --c-nopal-deep: #2d7a55;
+  --c-nopal-light: #7fcca2;
+  --c-nopal-text: #82d3a8;
   --c-maiz: #f5c443;
   --c-maiz-deep: #f5c443;
   --c-chile: #ff8a73;
   --on-nopal: #0f2a1b;
   --on-cafe: #fff3e0;
-  --nopal-rgb: 76 194 135;
+  --nopal-rgb: 69 168 119;
   --maiz-rgb: 245 196 67;
   --chile-rgb: 255 138 115;
   --cafe-rgb: 201 154 110;
@@ -147,15 +147,15 @@
   --ga-strong1: 0.2;
   --ga-strong2: 0.11;
   --edge: rgb(255 255 255 / 0.28);
-  --rim: rgb(139 227 176 / 0.45);
+  --rim: rgb(127 204 162 / 0.28);
   --shadow-rgb: 6 10 8;
   --field: rgb(255 255 255 / 0.1);
   --scrim: rgb(10 12 11 / 0.55);
 
-  --aur-1: rgb(46 148 98 / 0.55);
-  --aur-2: rgb(196 140 24 / 0.42);
-  --aur-3: rgb(138 90 54 / 0.5);
-  --aur-4: rgb(60 110 120 / 0.38);
+  --aur-1: rgb(45 122 85 / 0.38);
+  --aur-2: rgb(180 130 30 / 0.26);
+  --aur-3: rgb(138 90 54 / 0.34);
+  --aur-4: rgb(60 110 120 / 0.26);
 }
 
 /* Utilidades de Tailwind apuntando a las variables (así cambian con el tema) */
@@ -295,8 +295,8 @@ p {
   background: linear-gradient(160deg, rgb(var(--glass-rgb) / var(--ga1)), rgb(var(--glass-rgb) / var(--ga2)));
   box-shadow:
     inset 0 1px 0 var(--edge),
-    0 14px 34px -16px rgb(var(--shadow-rgb) / 0.42),
-    0 2px 8px -3px rgb(var(--shadow-rgb) / 0.16);
+    0 10px 28px -18px rgb(var(--shadow-rgb) / 0.34),
+    0 1px 4px -2px rgb(var(--shadow-rgb) / 0.12);
 }
 .glass,
 .glass-dock {
@@ -395,13 +395,18 @@ p {
 }
 
 /* ═══ BOTONES ═══════════════════════════════════════════════════════════════ */
-.btn-big {
-  min-height: 3.5rem;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.125rem;
-  letter-spacing: -0.01em;
-  border-radius: 1rem;
+/* En @layer components: así las utilidades (h-20, text-lg…) del JSX sí la pueden ajustar.
+   Aprende: CSS fuera de capas le gana a TODO lo que está en capas, aunque sea más específico. */
+@layer components {
+  .btn-big {
+    /* 48px: cómodo para el dedo sin verse inflado */
+    min-height: 3rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+    border-radius: 0.875rem;
+  }
 }
 .btn {
   position: relative;
@@ -414,7 +419,7 @@ p {
 }
 /* "Squish": al presionar la gota se aplasta y regresa (transform barato) */
 .btn:active:not(:disabled) {
-  transform: scale(1.025, 0.94);
+  transform: scale(0.97);
   transition-duration: 90ms;
 }
 /* Onda líquida que nace donde toca el dedo (la dispara LiquidEffects) */
@@ -447,11 +452,11 @@ p {
 .btn-liquid {
   color: var(--on-nopal);
   border: 0;
-  background: linear-gradient(180deg, color-mix(in oklab, var(--c-nopal) 70%, white) 0%, var(--c-nopal) 48%, var(--c-nopal-deep) 100%);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--c-nopal) 88%, white) 0%, var(--c-nopal) 55%, color-mix(in oklab, var(--c-nopal) 70%, var(--c-nopal-deep)) 100%);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.55),
-    inset 0 -10px 18px -8px rgb(0 0 0 / 0.25),
-    0 16px 28px -14px rgb(var(--nopal-rgb) / 0.9);
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 1px 2px rgb(var(--shadow-rgb) / 0.18),
+    0 8px 18px -10px rgb(var(--nopal-rgb) / 0.55);
 }
 /* brillo suave en la mitad superior (degradado continuo, sin formas) */
 .btn-liquid::after {
@@ -460,41 +465,41 @@ p {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.3) 0%, rgb(255 255 255 / 0) 52%);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.12) 0%, rgb(255 255 255 / 0) 50%);
   pointer-events: none;
 }
 .btn-liquid:hover:not(:disabled) {
-  filter: saturate(1.1) brightness(1.04);
+  filter: brightness(1.05);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.6),
-    inset 0 -10px 18px -8px rgb(0 0 0 / 0.25),
-    0 20px 32px -14px rgb(var(--nopal-rgb) / 1);
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    0 1px 2px rgb(var(--shadow-rgb) / 0.18),
+    0 10px 22px -10px rgb(var(--nopal-rgb) / 0.65);
 }
 [data-theme='maiz-oscuro'] .btn-liquid {
-  background: linear-gradient(180deg, var(--c-nopal-light) 0%, var(--c-nopal) 50%, var(--c-nopal-deep) 100%);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--c-nopal) 94%, white) 0%, var(--c-nopal) 50%, color-mix(in oklab, var(--c-nopal) 70%, var(--c-nopal-deep)) 100%);
 }
 
 /* CAFÉ: acción secundaria de peso */
 .btn-cafe {
   color: var(--on-cafe);
   border: 0;
-  background: linear-gradient(180deg, color-mix(in oklab, var(--c-cafe) 75%, white) 0%, var(--c-cafe) 50%, var(--c-cafe-deep) 100%);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--c-cafe) 88%, white) 0%, var(--c-cafe) 55%, color-mix(in oklab, var(--c-cafe) 70%, var(--c-cafe-deep)) 100%);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.4),
-    inset 0 -10px 16px -8px rgb(0 0 0 / 0.3),
-    0 14px 24px -14px rgb(var(--cafe-rgb) / 0.9);
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 1px 2px rgb(var(--shadow-rgb) / 0.18),
+    0 8px 18px -10px rgb(var(--cafe-rgb) / 0.55);
 }
 [data-theme='maiz-oscuro'] .btn-cafe {
   color: #2a1c10;
-  background: linear-gradient(180deg, #e0b88f 0%, #c99a6e 50%, #a8774c 100%);
+  background: linear-gradient(180deg, #d8b08a 0%, #c99a6e 60%, #b8875c 100%);
 }
 
 /* AMARILLO: destello (úsalo poco: seleccionados, "+" y acentos) */
 .btn-maiz {
   color: #3a2616;
   border: 0;
-  background: linear-gradient(180deg, #ffd96a, var(--c-maiz));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 10px 20px -10px rgb(var(--maiz-rgb) / 0.8);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--c-maiz) 82%, white), var(--c-maiz));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 6px 14px -8px rgb(var(--maiz-rgb) / 0.6);
 }
 
 /* Cristal pulsable (secundario neutro) */
@@ -502,7 +507,16 @@ p {
   border: 0;
   color: var(--c-ink);
   background: linear-gradient(160deg, rgb(var(--glass-rgb) / var(--ga1)), rgb(var(--glass-rgb) / var(--ga2)));
-  box-shadow: inset 0 1px 0 var(--edge), 0 10px 22px -14px rgb(var(--shadow-rgb) / 0.5);
+  box-shadow: inset 0 1px 0 var(--edge), 0 0 0 1px rgb(var(--glass-rgb) / 0.08), 0 6px 16px -12px rgb(var(--shadow-rgb) / 0.45);
+}
+.btn-glass:hover:not(:disabled) {
+  background: linear-gradient(160deg, rgb(var(--glass-rgb) / var(--ga-strong1)), rgb(var(--glass-rgb) / var(--ga2)));
+}
+
+/* Gota activa del dock: tinte suave en vez de botón brillante */
+.dock-gota {
+  background: rgb(var(--nopal-rgb) / 0.2);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), inset 0 0 0 1px rgb(var(--nopal-rgb) / 0.22);
 }
 
 /* ═══ ICONO / EMOJI SUELTO ═══════════════════════════════════════════════════
@@ -622,7 +636,7 @@ textarea {
   caret-color: var(--c-chile);
 }
 :focus-visible {
-  outline: 3px solid var(--c-nopal);
+  outline: 2px solid var(--c-nopal);
   outline-offset: 3px;
   border-radius: 0.5rem;
 }

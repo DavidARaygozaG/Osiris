@@ -143,7 +143,7 @@ export default function AdminLogin() {
                     whileTap={{ scale: 0.9 }}
                     onClick={() => teclear(k)}
                     aria-label={k === 'back' ? 'Borrar' : k}
-                    className="btn btn-glass num h-16 min-h-16 text-3xl font-bold">
+                    className="btn btn-glass num h-14 min-h-14 text-2xl font-bold">
                     {k === 'back' ? <PiBackspaceDuotone className="size-8" /> : k}
                   </motion.button>
                 )

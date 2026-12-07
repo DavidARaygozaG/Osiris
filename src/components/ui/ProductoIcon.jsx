@@ -4,7 +4,7 @@ import { metaProducto } from '@/lib/productos';
  * Emoji del producto, suelto (sin caja) y con sombra suave. Se lee al instante qué producto es.
  * size: 'sm' | 'md' | 'lg'. Úsalo en listas, resumen y detalle.
  */
-const SIZES = { sm: 'size-8 text-2xl', md: 'size-11 text-[2rem]', lg: 'size-16 text-5xl' };
+const SIZES = { sm: 'size-7 text-xl', md: 'size-9 text-[1.625rem]', lg: 'size-14 text-4xl' };
 
 export default function ProductoIcon({ nombre, size = 'md', className = '' }) {
   const { emoji } = metaProducto(nombre);

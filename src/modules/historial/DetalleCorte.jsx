@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 import StatusBadge from '@/components/ui/StatusBadge';
 import AnimatedNumber from '@/components/ui/AnimatedNumber';
 import ProductoIcon from '@/components/ui/ProductoIcon';
-import { money, fraccion, cuadre } from '@/lib/format';
+import { money, fraccion, cuadre, subtotalDe } from '@/lib/format';
 import { PiCheckBold, PiMinusBold } from 'react-icons/pi';
 
 // Contenido escalonado con blur (igual que el Inicio)
@@ -71,10 +71,14 @@ export default function DetalleCorte({ corte: c }) {
                 <span className="min-w-0 flex-1">
                   {p.cantidad} × {p.producto?.nombre}
                 </span>
-                <span className="num text-lg font-bold">{money(p.subtotal ?? p.cantidad * (p.producto?.precio ?? 0))}</span>
+                <span className="num text-lg font-bold">{money(subtotalDe(p))}</span>
               </li>
             ))}
           </ul>
+          <p className="mt-1 flex items-baseline justify-between gap-3 border-t border-dashed border-ink/15 pt-2">
+            <span className="font-semibold text-ink-soft">Total de productos</span>
+            <span className="num text-xl font-extrabold">{money(c.productos.reduce((a, p) => a + subtotalDe(p), 0))}</span>
+          </p>
         </Bloque>
       )}
 

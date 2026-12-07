@@ -32,14 +32,14 @@ export default function QtyStepper({ value = 0, onChange, step = 1, min = 0, max
         onClick={() => set(value - step)}
         disabled={value <= min}
         aria-label={`Quitar${label ? ` ${label}` : ''}`}
-        className="btn btn-circle btn-ghost size-14 min-h-14 text-ink-soft disabled:opacity-30">
-        <PiMinusBold className="size-8" />
+        className="btn btn-circle btn-ghost size-11 min-h-11 text-ink-soft disabled:opacity-30">
+        <PiMinusBold className="size-5" />
       </motion.button>
       <button
         type="button"
         onClick={() => setTeclado(true)}
         aria-label={`Escribir cantidad${label ? ` de ${label}` : ''}`}
-        className="num relative grid min-h-14 min-w-14 place-items-center overflow-hidden rounded-xl px-1 text-3xl font-extrabold active:bg-ink/10">
+        className="num relative grid min-h-11 min-w-10 place-items-center overflow-hidden rounded-xl px-1 text-2xl font-extrabold active:bg-ink/10">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
             key={text}
@@ -56,8 +56,8 @@ export default function QtyStepper({ value = 0, onChange, step = 1, min = 0, max
         whileTap={{ scale: 0.86 }}
         onClick={() => set(value + step)}
         aria-label={`Agregar${label ? ` ${label}` : ''}`}
-        className="btn btn-circle btn-ghost size-14 min-h-14 text-nopal">
-        <PiPlusBold className="size-8 drop-shadow-[0_3px_4px_rgb(var(--nopal-rgb)/0.45)]" />
+        className="btn btn-circle btn-ghost size-11 min-h-11 bg-nopal/12! text-nopal">
+        <PiPlusBold className="size-5" />
       </motion.button>
       <Sheet open={teclado} onClose={() => setTeclado(false)} title={label ? `Cantidad: ${label}` : 'Cantidad'}>
         <NumPad

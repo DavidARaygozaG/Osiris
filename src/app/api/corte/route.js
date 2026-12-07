@@ -56,6 +56,17 @@ export async function POST(request) {
   const productosVendidos = Object.entries(productos ?? {})
     .filter(([, cantidad]) => cantidad > 0);
 
+  // Precio vigente de cada producto: se congela en el subtotal para que la cuenta
+  // siga mostrando lo mismo aunque después cambie el precio en el admin.
+  const precios = productosVendidos.length
+    ? Object.fromEntries(
+        (await prisma.producto.findMany({
+          where:  { id: { in: productosVendidos.map(([id]) => Number(id)) } },
+          select: { id: true, precio: true },
+        })).map(p => [p.id, p.precio])
+      )
+    : {};
+
   // ── Transacción atómica ───────────────────────────────────────────────────
   const [corte] = await prisma.$transaction([
     // 1. Crear corte con relaciones
@@ -77,7 +88,7 @@ export async function POST(request) {
           create: productosVendidos.map(([productoId, cantidad]) => ({
             productoId: Number(productoId),
             cantidad,
-            subtotal: 0,
+            subtotal: cantidad * (precios[Number(productoId)] ?? 0),
           })),
         },
         proveedores: {

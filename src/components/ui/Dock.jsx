@@ -28,11 +28,11 @@ export default function Dock() {
               <Link
                 href={href}
                 aria-current={active ? 'page' : undefined}
-                className="relative flex min-h-16 flex-col items-center justify-center gap-0.5 rounded-[1.2rem] text-sm font-bold">
+                className="relative flex min-h-13 flex-col items-center justify-center gap-0.5 rounded-[1.1rem] text-xs font-bold">
                 {active && (
                   <motion.span
                     layoutId="dock-gota"
-                    className="btn-liquid absolute inset-0 rounded-[1.2rem]"
+                    className="dock-gota absolute inset-0 rounded-[1.1rem]"
                     transition={{ type: 'spring', stiffness: 380, damping: 26, mass: 0.8 }}
                   />
                 )}
@@ -41,9 +41,9 @@ export default function Dock() {
                   animate={active ? { y: [0, -5, 0], scale: [1, 1.15, 1] } : { y: 0, scale: 1 }}
                   transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                   whileTap={{ scale: 0.86 }}>
-                  <Icon className={`size-7 ${active ? 'text-[color:var(--on-nopal)]' : 'text-ink-soft'}`} />
+                  <Icon className={`size-6 ${active ? 'text-[color:var(--c-nopal-text)]' : 'text-ink-soft'}`} />
                 </motion.span>
-                <span className={`relative ${active ? 'text-[color:var(--on-nopal)]' : 'text-ink-soft'}`}>{label}</span>
+                <span className={`relative ${active ? 'text-[color:var(--c-nopal-text)]' : 'text-ink-soft'}`}>{label}</span>
               </Link>
             </li>
           );
